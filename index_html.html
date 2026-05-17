@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dot's. — あなたの点を、打て。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0a;
+  --white: #f8f7f4;
+  --gray-100: #f2f1ed;
+  --gray-200: #e4e2dc;
+  --gray-400: #9a9590;
+  --gray-600: #5c5650;
+  --gray-800: #222;
+  --serif: 'Playfair Display', 'Shippori Mincho', serif;
+  --serif-jp: 'Shippori Mincho', serif;
+  --sans: 'Zen Kaku Gothic New', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  background: rgba(248,247,244,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--gray-600);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--black); }
+
+.nav-cta {
+  background: var(--black);
+  color: var(--white) !important;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 13px !important;
+  transition: opacity 0.2s !important;
+}
+.nav-cta:hover { opacity: 0.75; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Expanding dot animation */
+.hero-dot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+  background: var(--black);
+  opacity: 0;
+  animation: dot-appear 3s ease forwards;
+}
+
+@keyframes dot-appear {
+  0% { transform: scale(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: scale(600); opacity: 0.03; }
+}
+
+/* Brand name — main focus */
+.hero-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(80px, 18vw, 220px);
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: -0.01em;
+  line-height: 0.85;
+  color: var(--black);
+  opacity: 0;
+  animation: brand-in 1.2s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-brand .dot-accent {
+  display: inline-block;
+  color: var(--black);
+  animation: dot-pulse 2.4s 1.8s ease-in-out infinite;
+}
+
+@keyframes brand-in {
+  0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Tagline — sub copy */
+.hero-tagline {
+  font-family: var(--serif-jp);
+  font-size: clamp(16px, 2.5vw, 24px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--gray-600);
+  margin-top: 36px;
+  opacity: 0;
+  animation: fade-up 0.8s 0.8s ease forwards;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-sub {
+  font-size: 14px;
+  color: var(--gray-400);
+  margin-top: 16px;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  animation: fade-up 0.8s 1.1s ease forwards;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 20px;
+  margin-top: 48px;
+  opacity: 0;
+  animation: fade-up 0.8s 1.4s ease forwards;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-primary {
+  background: var(--black);
+  color: var(--white);
+  padding: 16px 40px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  transition: all 0.25s;
+}
+.btn-primary:hover { opacity: 0.8; transform: translateY(-1px); }
+
+.btn-secondary {
+  color: var(--black);
+  padding: 16px 24px;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--black);
+  transition: opacity 0.2s;
+}
+.btn-secondary:hover { opacity: 0.6; }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fade-up 0.8s 1.8s ease forwards;
+}
+.hero-scroll::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 24px;
+  background: var(--gray-400);
+  margin: 8px auto 0;
+  animation: scroll-line 1.5s ease infinite;
+}
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SECTIONS (shared) ===== */
+section { padding: 120px 24px; }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--serif-jp);
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--black);
+  margin-bottom: 40px;
+}
+
+.section-body {
+  font-size: 15px;
+  line-height: 2;
+  color: var(--gray-600);
+  max-width: 600px;
+}
+
+.section-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* ===== STORY ===== */
+.story-section { background: var(--white); }
+.story-section .section-inner { max-width: 720px; }
+
+.story-quote {
+  font-family: var(--serif-jp);
+  font-size: clamp(20px, 3.5vw, 32px);
+  font-weight: 400;
+  line-height: 2.2;
+  color: var(--black);
+  margin-bottom: 48px;
+  border-left: 1px solid var(--gray-200);
+  padding-left: 28px;
+}
+
+/* ===== STATS ===== */
+.stats-section { background: var(--black); color: var(--white); }
+.stats-section .section-label { color: var(--gray-400); }
+.stats-section .section-title { color: var(--white); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.stat-item { text-align: center; }
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: 0.01em;
+}
+
+.stat-desc {
+  font-size: 13px;
+  color: var(--gray-400);
+  line-height: 1.6;
+}
+
+/* ===== CHANGES ===== */
+.changes-section { background: var(--gray-100); }
+
+.changes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+
+.change-card {
+  background: var(--white);
+  padding: 40px 32px;
+  border-radius: 16px;
+  border: 1px solid var(--gray-200);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.change-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+
+.change-title {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: var(--black);
+}
+
+.change-body {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--gray-600);
+  margin-bottom: 20px;
+}
+
+.change-tag {
+  font-size: 12px;
+  color: var(--gray-400);
+  letter-spacing: 0.04em;
+}
+
+/* ===== PROGRAM ===== */
+.program-section { background: var(--white); }
+
+.program-desc {
+  font-size: 15px;
+  color: var(--gray-600);
+  line-height: 2;
+  max-width: 640px;
+  margin-bottom: 60px;
+}
+
+.phases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.phase-card {
+  position: relative;
+  background: var(--gray-100);
+  border-radius: 16px;
+  padding: 40px 32px;
+  border: 1px solid var(--gray-200);
+}
+
+.phase-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 400;
+  color: var(--gray-200);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.phase-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.phase-name {
+  font-family: var(--serif-jp);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 24px;
+}
+
+.phase-items {
+  list-style: none;
+}
+
+.phase-items li {
+  font-size: 14px;
+  color: var(--gray-600);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.phase-items li:last-child { border: none; }
+
+/* ===== ROI ===== */
+.roi-section { background: var(--gray-100); }
+
+.roi-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 60px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.roi-step {
+  flex: 1;
+  text-align: center;
+  padding: 40px 24px;
+  position: relative;
+}
+
+.roi-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: var(--gray-400);
+  z-index: 2;
+}
+
+.roi-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.roi-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+
+.roi-desc {
+  font-size: 12px;
+  color: var(--gray-400);
+  line-height: 1.6;
+}
+
+/* ===== PRICING ===== */
+.pricing-section { background: var(--white); }
+
+.pricing-card {
+  max-width: 640px;
+  margin: 60px auto 0;
+  background: var(--gray-100);
+  border-radius: 20px;
+  padding: 56px 48px;
+  border: 1px solid var(--gray-200);
+  text-align: center;
+}
+
+.pricing-badge {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: var(--gray-400);
+  border: 1px solid var(--gray-200);
+  border-radius: 20px;
+  padding: 6px 18px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.pricing-headline {
+  font-family: var(--serif-jp);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+
+.pricing-body {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--gray-600);
+  margin-bottom: 40px;
+}
+
+.pricing-steps {
+  text-align: left;
+  max-width: 420px;
+  margin: 0 auto 40px;
+}
+
+.pricing-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.pricing-step:last-child { border: none; }
+
+.pricing-step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--gray-400);
+  min-width: 28px;
+}
+
+.pricing-step-text {
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+/* ===== FLOW ===== */
+.flow-section { background: var(--gray-100); }
+
+.flow-steps {
+  max-width: 640px;
+  margin: 60px auto 0;
+}
+
+.flow-step {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.flow-step:last-child { border: none; }
+
+.flow-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--gray-200);
+  min-width: 40px;
+}
+
+.flow-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 6px;
+}
+
+.flow-desc {
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.8;
+}
+
+/* ===== FINAL CTA ===== */
+.cta-section {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 120px 24px;
+}
+
+.cta-section .section-title { color: var(--white); }
+
+.cta-sub {
+  font-size: 14px;
+  color: var(--gray-400);
+  margin-bottom: 40px;
+}
+
+.btn-cta {
+  display: inline-block;
+  background: var(--white);
+  color: var(--black);
+  padding: 18px 48px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: all 0.25s;
+}
+.btn-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,255,255,0.15); }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 12px;
+  color: var(--gray-400);
+  border-top: 1px solid var(--gray-200);
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  section { padding: 80px 20px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .changes-grid { grid-template-columns: 1fr; }
+  .phases { grid-template-columns: 1fr; }
+  .roi-flow { flex-direction: column; }
+  .roi-step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; bottom: -12px; top: auto; transform: translateX(-50%); }
+  .hero-brand { font-size: clamp(60px, 16vw, 130px); }
+  .pricing-card { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Dot's.</a>
+  <ul class="nav-links">
+    <li><a href="#story">ストーリー</a></li>
+    <li><a href="#program">プログラム</a></li>
+    <li><a href="#results">実績</a></li>
+    <li><a href="#pricing">料金</a></li>
+    <li><a href="#contact" class="nav-cta">無料相談</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dot"></div>
+  <h1 class="hero-brand">Dot's<span class="dot-accent">.</span></h1>
+  <p class="hero-tagline">自分と向き合い、熱狂できる"点"を。</p>
+  <p class="hero-sub">自分の人生の舵を取る、線を描く。</p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn-primary">無料相談を予約する</a>
+    <a href="#story" class="btn-secondary">ストーリーを読む</a>
+  </div>
+  <div class="hero-scroll">scroll</div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story-section">
+  <div class="section-inner reveal">
+    <div class="section-label">なぜ、Dot's.なのか</div>
+    <div class="story-quote">
+      「就活」という<br>岐路に立つとき、<br>人は自分を<br>見失う。
+    </div>
+    <p class="section-body">
+      偏差値46だった自分が、紙に150枚自分の人生を書いた。なぜなぜを徹底的に深く掘った。1週間、原付でその日暮らしをした。ヒッチハイクをした。50人以上と面談した。
+    </p>
+    <br>
+    <p class="section-body">
+      その先に、憧れていた企業の内定があった。型ではない。<strong>自分の言葉</strong>が、突破口になった。
+    </p>
+    <br>
+    <p class="section-body">
+      Dot's.は、「内定」を売るサービスじゃない。あなたの中にある「点」を見つけ、それを「線」にするプロセスを、3ヶ月かけて伴走するプログラムだ。
+    </p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="results" class="stats-section">
+  <div class="section-inner">
+    <div class="section-label reveal">実績</div>
+    <h2 class="section-title reveal">数字が、<br>再現性を証明する。</h2>
+    <div class="stats-grid reveal">
+      <div class="stat-item">
+        <div class="stat-num">150+</div>
+        <div class="stat-desc">就活生との<br>面談実績</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2年+</div>
+        <div class="stat-desc">SNS発信の<br>継続実績</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4,750</div>
+        <div class="stat-desc">Instagram<br>フォロワー</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">Sub4</div>
+        <div class="stat-desc">フルマラソン<br>完走タイム</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANGES -->
+<section class="changes-section">
+  <div class="section-inner">
+    <div class="section-label reveal">変化の実績</div>
+    <h2 class="section-title reveal">内側が変わると、<br>外側が変わる。</h2>
+    <div class="changes-grid">
+      <div class="change-card reveal">
+        <div class="change-title">習慣の再設計</div>
+        <div class="change-body">「毎日続けられない」が口癖だった。朝ランニングを習慣化し、3ヶ月で生活リズムが一変。身体が整うと、思考もクリアになった。</div>
+        <div class="change-tag">習慣形成 → 継続90日+</div>
+      </div>
+      <div class="change-card reveal">
+        <div class="change-title">自己内省の深化</div>
+        <div class="change-body">「自分が何をしたいかわからない」という状態から、人生150枚ワークを通じて価値観の核心を発見。迷いが消え、行動が加速した。</div>
+        <div class="change-tag">内省 → 軸の発見</div>
+      </div>
+      <div class="change-card reveal">
+        <div class="change-title">身体とパフォーマンス</div>
+        <div class="change-body">食事・睡眠・運動を整えることで、集中力と思考の質が向上。「疲れているのに頑張る」から「整っているから動ける」へシフト。</div>
+        <div class="change-tag">ウェルネス → 思考の質向上</div>
+      </div>
+      <div class="change-card reveal">
+        <div class="change-title">発信力の獲得</div>
+        <div class="change-body">「自分には発信できるものがない」という思い込みを外し、SNSでの継続発信をスタート。自分の言葉を持つことで、人間関係も変化した。</div>
+        <div class="change-tag">発信継続 → 影響力の構築</div>
+      </div>
+      <div class="change-card reveal">
+        <div class="change-title">コミュニティの創出</div>
+        <div class="change-body">「つながりたいけど、どう動けばいいかわからない」という状態から、自分主催のコミュニティを立ち上げ。朝ランニングの場が人生の拠点になった。</div>
+        <div class="change-tag">孤立 → コミュニティ設計</div>
+      </div>
+      <div class="change-card reveal">
+        <div class="change-title">人生の岐路での決断</div>
+        <div class="change-body">就活・転職・独立。どんな岐路においても「自分の軸」を持った決断は、後悔を生まない。自分に正直な選択が、最善の選択だ。</div>
+        <div class="change-tag">迷い → 覚悟ある選択</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program" class="program-section">
+  <div class="section-inner">
+    <div class="section-label reveal">プログラム設計</div>
+    <h2 class="section-title reveal">3ヶ月、12回。<br>自分の軸を作る。</h2>
+    <p class="program-desc reveal">
+      週1回・1時間のセッションを3ヶ月間。「自分を知る」→「世界を知る」→「伝える」の3フェーズで、就活を突破するための本質的な力を身につける。
+    </p>
+    <div class="phases">
+      <div class="phase-card reveal">
+        <div class="phase-num">01</div>
+        <div class="phase-label">Session 1 – 4</div>
+        <div class="phase-name">自分を知る</div>
+        <ul class="phase-items">
+          <li>人生150枚ワーク</li>
+          <li>なぜなぜ深掘り</li>
+          <li>おすすめ本の紹介</li>
+          <li>パフォーマンス戦略</li>
+          <li>ジャーナリング</li>
+        </ul>
+      </div>
+      <div class="phase-card reveal">
+        <div class="phase-num">02</div>
+        <div class="phase-label">Session 5 – 8</div>
+        <div class="phase-name">世界を知る</div>
+        <ul class="phase-items">
+          <li>業界分析</li>
+          <li>OB訪問の設計・連携</li>
+          <li>ロジカルシンキング</li>
+          <li>志望軸の設計</li>
+        </ul>
+      </div>
+      <div class="phase-card reveal">
+        <div class="phase-num">03</div>
+        <div class="phase-label">Session 9 – 12</div>
+        <div class="phase-name">伝える</div>
+        <ul class="phase-items">
+          <li>面接練習</li>
+          <li>就活対策</li>
+          <li>アウトプット設計</li>
+          <li>最終フィードバック</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="roi-section">
+  <div class="section-inner">
+    <div class="section-label reveal">投資対効果</div>
+    <h2 class="section-title reveal">身体・思考・人生が整う。<br>それが最大のROIだ。</h2>
+    <div class="roi-flow reveal">
+      <div class="roi-step">
+        <div class="roi-icon">🏃</div>
+        <div class="roi-label">身体が整う</div>
+        <div class="roi-desc">習慣の設計<br>ランニング・食事・睡眠</div>
+      </div>
+      <div class="roi-step">
+        <div class="roi-icon">🧠</div>
+        <div class="roi-label">思考がクリアになる</div>
+        <div class="roi-desc">自己内省の深化<br>ジャーナリング・なぜなぜ深掘り</div>
+      </div>
+      <div class="roi-step">
+        <div class="roi-icon">🚀</div>
+        <div class="roi-label">人生が動き出す</div>
+        <div class="roi-desc">覚悟ある選択<br>就活・転職・独立・人生設計</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="section-inner">
+    <div class="section-label reveal">料金について</div>
+    <h2 class="section-title reveal">価格は、あなたと<br>話してから決める。</h2>
+    <p class="section-body reveal" style="margin-bottom: 0;">
+      一人ひとりの状況・目標・本気度が違う。だから価格も、まず話してから一緒に設計する。まずは無料相談から。
+    </p>
+    <div class="pricing-card reveal">
+      <div class="pricing-badge">相談価格制</div>
+      <div class="pricing-headline">まず、話してみてください。</div>
+      <div class="pricing-body">
+        あなたの現状・目指したいこと・タイムラインを聞いた上で、最適なプランと価格をご提案します。無理な勧誘は一切しません。
+      </div>
+      <div class="pricing-steps">
+        <div class="pricing-step">
+          <div class="pricing-step-num">01</div>
+          <div class="pricing-step-text">無料の初回相談（20分）<br>あなたの状況をヒアリング。方向性を一緒に確認します。</div>
+        </div>
+        <div class="pricing-step">
+          <div class="pricing-step-num">02</div>
+          <div class="pricing-step-text">プランと価格のご提案<br>3ヶ月プログラムの内容と、あなたに合った価格をご提示します。</div>
+        </div>
+        <div class="pricing-step">
+          <div class="pricing-step-num">03</div>
+          <div class="pricing-step-text">納得してからスタート<br>あなたが「やる」と決めた時だけ、プログラムが始まります。</div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary">無料相談を予約する →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow-section">
+  <div class="section-inner">
+    <div class="section-label reveal">申し込みの流れ</div>
+    <h2 class="section-title reveal">5ステップで、<br>始められる。</h2>
+    <div class="flow-steps">
+      <div class="flow-step reveal">
+        <div class="flow-num">01</div>
+        <div>
+          <div class="flow-title">Instagram or DMで連絡</div>
+          <div class="flow-desc">自己紹介と、Dot's.に興味を持った理由を一言添えてDMを送ってください。</div>
+        </div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">02</div>
+        <div>
+          <div class="flow-title">初回20分の日程調整</div>
+          <div class="flow-desc">無料で20分間の事前面談を実施。お互いの相性を確認します。</div>
+        </div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">03</div>
+        <div>
+          <div class="flow-title">初回面談</div>
+          <div class="flow-desc">経歴のヒアリング、現状の不安、目指したい未来を話し合います。サービスの詳細説明とクロージングもこの場で。</div>
+        </div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">04</div>
+        <div>
+          <div class="flow-title">お振込み・LINE連携</div>
+          <div class="flow-desc">口座振込にてお支払い後、LINEで個別連携を開始します。</div>
+        </div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-num">05</div>
+        <div>
+          <div class="flow-title">プログラム開始</div>
+          <div class="flow-desc">週1回・1時間のセッションを3ヶ月間。あなたの「点」を見つける旅が始まります。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="contact" class="cta-section">
+  <h2 class="section-title reveal">本気でワクワクする<br>未来を、一緒に。</h2>
+  <p class="cta-sub reveal">まず、話してみてください。</p>
+  <a href="https://instagram.com" class="btn-cta reveal">無料相談を予約する →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Dot's.</div>
+  <p>© 2025 Dot's. by Keisuke Komori — あなたの点を、打て。</p>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => { entry.target.classList.add('visible'); }, 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
